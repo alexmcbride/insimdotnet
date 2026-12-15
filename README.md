@@ -105,13 +105,13 @@ insim.Send(
 );
 ```
 
-To keep a program open while InSim is still connected.
+To keep a console program running.
 
 ```csharp
-while (insim.IsConnected) {
-    Thread.Sleep(200);
-}
+Thread.Sleep(Timeout.Infinite);
 ```
+
+To reconnect or exit when the connection ends, handle the `InSim.Disconnected` and `InSim.InSimError` events: `Disconnected` is raised when LFS closes the connection or you call `Disconnect()`, while a broken connection (for example LFS crashing) raises only `InSimError`.
 
 Here is it all together.
 
@@ -136,10 +136,8 @@ void RunInSim() {
         new IS_TINY { SubT = TinyType.TINY_NPL },
     });
 
-    // Stop console app from exiting while connection is active.
-    while (insim.IsConnected) {
-        Thread.Sleep(200);
-    }
+    // Keep the console program running.
+    Thread.Sleep(Timeout.Infinite);
 }
 
 // Method called when NCN packet is received
@@ -171,6 +169,9 @@ async Task RunInSimAsync() {
 
     await insim.SendAsync("/msg Hello, InSim!");
     await insim.SendAsync(new IS_TINY { SubT = TinyType.TINY_NCN });
+
+    // Keep the program running.
+    await Task.Delay(Timeout.Infinite);
 }
 ```
 

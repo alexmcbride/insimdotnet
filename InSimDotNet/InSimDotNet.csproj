@@ -12,9 +12,9 @@
 		<NeutralLanguage>en</NeutralLanguage>
 		<Title>InSim.NET</Title>
 		<PackageProjectUrl>https://github.com/alexmcbride/insimdotnet/</PackageProjectUrl>
-		<Version>2.9.5.1</Version>
-		<AssemblyVersion>2.9.5.1</AssemblyVersion>
-		<FileVersion>2.9.5.1</FileVersion>
+		<Version>2.9.5.2</Version>
+		<AssemblyVersion>2.9.5.2</AssemblyVersion>
+		<FileVersion>2.9.5.2</FileVersion>
 		<Authors>Alex McBride</Authors>
 		<Description>A light-weight InSim library for .NET Framework 4.8 (min. LFS version: 0.8C). For .NET 8 use the InSimDotNet.NET package.</Description>
 		<PackageTags>LFS InSim OutSim OutGauge LiveForSpeed</PackageTags>
