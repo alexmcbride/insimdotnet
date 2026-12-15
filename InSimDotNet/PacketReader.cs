@@ -1,4 +1,5 @@
 ﻿using System;
+using InSimDotNet.Packets;
 
 namespace InSimDotNet
 {
@@ -159,6 +160,18 @@ namespace InSimDotNet
         {
             position += count;
             return LfsEncoding.Current.GetString(buffer, position - count, count);
+        }
+
+        /// <summary>
+        /// Reads a LFS encoded string from the buffer, starting with the given code page.
+        /// </summary>
+        /// <param name="count">The number of bytes to read.</param>
+        /// <param name="codePage">The code page the string starts in.</param>
+        /// <returns>A Unicode string.</returns>
+        public string ReadString(int count, LID codePage)
+        {
+            position += count;
+            return LfsEncoding.Current.GetString(buffer, position - count, count, codePage);
         }
 
         /// <summary>

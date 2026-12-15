@@ -26,6 +26,11 @@ namespace InSimDotNet.Packets {
         public byte ReqI { get; private set; }
 
         /// <summary>
+        /// Gets the code page of the message (MSOData bits 0-3, LFS 0.8C27+).
+        /// </summary>
+        public LID CodePage { get; private set; }
+
+        /// <summary>
         /// Gets the unique ID of the connection who sent the message (0 if host).
         /// </summary>
         public byte UCID { get; private set; }
@@ -81,7 +86,7 @@ namespace InSimDotNet.Packets {
             Size = reader.ReadSize();
             Type = (PacketType)reader.ReadByte();
             ReqI = reader.ReadByte();
-            reader.Skip(1);
+            CodePage = (LID)(reader.ReadByte() & 0x0f);
             UCID = reader.ReadByte();
             PLID = reader.ReadByte();
             UserType = (UserType)reader.ReadByte();
@@ -92,14 +97,14 @@ namespace InSimDotNet.Packets {
 
             // Need to correct textstart after we've converted string to unicode.
             if (textStart > 0) {
-                var pname = reader.ReadString(textStart);
+                var pname = reader.ReadString(textStart, CodePage);
                 TextStart = (byte)pname.Length;
-                var msg= reader.ReadString(msgLength - textStart);
+                var msg = reader.ReadString(msgLength - textStart, CodePage);
                 FullMsg = pname + msg;
                 Text = msg;
             }
             else {
-                FullMsg = reader.ReadString(msgLength);
+                FullMsg = reader.ReadString(msgLength, CodePage);
                 Text = FullMsg;
             }
         }
