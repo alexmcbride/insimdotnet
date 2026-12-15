@@ -2,10 +2,10 @@
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
-    <AssemblyVersion>6.5.5.1</AssemblyVersion>
-    <FileVersion>6.5.5.1</FileVersion>
+    <AssemblyVersion>6.5.5.2</AssemblyVersion>
+    <FileVersion>6.5.5.2</FileVersion>
     <Description>A light-weight InSim library for .NET 8 (min. LFS version: 0.8C). For .NET Framework 4.8 use the InSimDotNet package.</Description>
-    <Version>6.5.5.1</Version>
+    <Version>6.5.5.2</Version>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Company>Alex McBride</Company>
     <Authors>Alex McBride</Authors>
