@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Text;
+using InSimDotNet.Packets;
 
 namespace InSimDotNet {
     /// <summary>
@@ -24,6 +25,20 @@ namespace InSimDotNet {
         /// <param name="length">The length of the string in bytes.</param>
         /// <returns>The converted string.</returns>
         public abstract string GetString(byte[] buffer, int index, int length);
+
+        /// <summary>
+        /// Converts bytes into string, starting with the given code page instead of the default one.
+        /// Code page switches inside the string (^L, ^E...) still apply. Override to support it;
+        /// the default implementation ignores <paramref name="codePage"/>.
+        /// </summary>
+        /// <param name="buffer">The buffer containing the bytes</param>
+        /// <param name="index">The index of the first byte of the string in the buffer.</param>
+        /// <param name="length">The length of the string in bytes.</param>
+        /// <param name="codePage">The code page the string starts in.</param>
+        /// <returns>The converted string.</returns>
+        public virtual string GetString(byte[] buffer, int index, int length, LID codePage) {
+            return GetString(buffer, index, length);
+        }
 
         /// <summary>
         /// Override to implement code to convert string into bytes.

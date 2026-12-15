@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
+using InSimDotNet.Packets;
 
 namespace InSimDotNet {
     /// <summary>
@@ -29,6 +30,9 @@ namespace InSimDotNet {
 
         private static readonly Encoding DefaultEncoding = EncodingMap['L'];
 
+        // Code page letters indexed by LID (the order differs from EncodingMap).
+        private static readonly char[] CodePageChars = { 'L', 'E', 'T', 'B', 'J', 'C', 'G', 'H', 'S', 'K' };
+
         private static readonly Dictionary<char, char> EscapeMap = new Dictionary<char, char> {
             { 'v', '|' },
             { 'a', '*' },
@@ -51,8 +55,27 @@ namespace InSimDotNet {
         /// <param name="length">The length of the string.</param>
         /// <returns>The resulting unicode string.</returns>
         public override string GetString(byte[] buffer, int index, int length) {
+            return Decode(buffer, index, length, DefaultEncoding);
+        }
+
+        /// <summary>
+        /// Converts a LFS encoded string to unicode, starting with the given code page.
+        /// </summary>
+        /// <param name="buffer">The buffer containing the packet data.</param>
+        /// <param name="index">The index that the string starts in the packet data.</param>
+        /// <param name="length">The length of the string.</param>
+        /// <param name="codePage">The code page the string starts in (unknown values fall back to Latin 1).</param>
+        /// <returns>The resulting unicode string.</returns>
+        public override string GetString(byte[] buffer, int index, int length, LID codePage) {
+            Encoding initial = codePage < LID.LID_NUM_CP
+                ? EncodingMap[CodePageChars[(int)codePage]]
+                : DefaultEncoding;
+            return Decode(buffer, index, length, initial);
+        }
+
+        private static string Decode(byte[] buffer, int index, int length, Encoding initialEncoding) {
             StringBuilder output = new StringBuilder(length);
-            Encoding encoding = DefaultEncoding;
+            Encoding encoding = initialEncoding;
             Encoding nextEncoding;
             int i = 0, start = index;
             char escape;
