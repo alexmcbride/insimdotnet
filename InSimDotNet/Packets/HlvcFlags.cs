@@ -20,5 +20,10 @@ namespace InSimDotNet.Packets {
         /// Car was speeding in pits.
         /// </summary>
         Speeding = 4,
+
+        /// <summary>
+        /// Car went out of bounds.
+        /// </summary>
+        OutOfBounds = 5,
     }
 }

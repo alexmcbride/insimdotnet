@@ -12,7 +12,7 @@
 		<NeutralLanguage>en</NeutralLanguage>
 		<Title>InSim.NET</Title>
 		<PackageProjectUrl>https://github.com/alexmcbride/insimdotnet/</PackageProjectUrl>
-		<Version>2.9.4.1</Version>
+		<Version>2.9.4.2</Version>
 		<AssemblyVersion>2.9.4.1</AssemblyVersion>
 		<FileVersion>2.9.4.1</FileVersion>
 		<Authors>AlexMcBride</Authors>
