@@ -24,17 +24,17 @@
         SMALL_VTA = 3,
 
         /// <summary>
-        /// Time stop
+        /// Time stop (currently unavailable since LFS 0.8B)
         /// </summary>
         SMALL_TMS = 4,
 
         /// <summary>
-        /// Time step
+        /// Time step (currently unavailable since LFS 0.8B)
         /// </summary>
         SMALL_STP = 5,
 
         /// <summary>
-        /// Race time packet (reply to GTH)
+        /// Race time packet in ms (reply to TINY_GTM)
         /// </summary>
         SMALL_RTP = 6,
 

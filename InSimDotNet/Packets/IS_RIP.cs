@@ -83,7 +83,7 @@ namespace InSimDotNet.Packets {
             Options = (ReplayOptions)reader.ReadByte();
             reader.Skip(1);
 
-            // Times here are in hundredths, for some reason.
+            // Times are in ms (InSim v10+).
             CTime = TimeSpan.FromMilliseconds(reader.ReadUInt32());
             TTime = TimeSpan.FromMilliseconds(reader.ReadUInt32());
 
@@ -105,7 +105,7 @@ namespace InSimDotNet.Packets {
             writer.Write((byte)Options);
             writer.Skip(1);
 
-            // Convert back to hundredths.
+            // Times are in ms (InSim v10+).
             writer.Write((uint)CTime.TotalMilliseconds);
             writer.Write((uint)TTime.TotalMilliseconds);
 
