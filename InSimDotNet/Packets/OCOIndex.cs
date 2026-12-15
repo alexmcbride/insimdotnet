@@ -9,10 +9,18 @@
         OCO_INDEX_MAIN = 240,
 
         /// <summary>
-        /// Set just AutoX lights.
+        /// Set just the AutoX start lights of type 1.
         /// </summary>
         AXO_START_LIGHTS1 = 149,
+
+        /// <summary>
+        /// Set just the AutoX start lights of type 2.
+        /// </summary>
         AXO_START_LIGHTS2 = 150,
+
+        /// <summary>
+        /// Set just the AutoX start lights of type 3.
+        /// </summary>
         AXO_START_LIGHTS3 = 151,
     }
 }

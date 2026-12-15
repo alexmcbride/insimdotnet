@@ -1,21 +1,32 @@
 InSim.NET
 =========
 
-* THIS IS A VERSION WITH A NEWER PACKET (IS_MAL) FROM THIS REPOSITORY > https://github.com/alexmcbride/insimdotnet*
+InSim.NET is a .NET InSim library for the online racing simulator [Live for Speed](https://www.lfs.net/). It allows you to connect to the game and share packets of data. These packets can be used to control Live for Speed, send commands, handle requests and receive car telemetry data.
 
-*For a .NET Core version of the library go [here](https://github.com/alexmcbride/insimdotnet/tree/core).*
-*For a .NET 6 version of the library go [here](https://github.com/alexmcbride/insimdotnet/tree/net6).*
+The library has been designed to be simple, fast and flexible, and stays as close to the original InSim protocol as possible, while saving you from the nitty-gritty of socket programming directly. It includes full InSim, InSim Relay, OutSim and OutGauge support.
 
+Versions
+========
 
-InSim.NET is a .NET InSim library for the online racing simulator [Live for Speed](http://www.lfs.net/). It allows you to connect to the game and share packets of data. These packets can be used to control Live for Speed, send commands, handle requests and receive car telemetry data. 
+There are two versions of the library, one per branch and NuGet package:
 
-The library has been designed to be simple, fast and flexible, and stays as close to the original InSim protocol as possible, while saving you from the nitty-gritty of socket programming directly. 
+| Branch | Target | NuGet package | API style |
+|---|---|---|---|
+| `master` (this branch) | .NET Framework 4.8 | [`InSimDotNet`](https://www.nuget.org/packages/InSimDotNet) | `InSim` class, `Bind<T>()` handlers, sync and async methods |
+| [`net6`](https://github.com/alexmcbride/insimdotnet/tree/net6) | .NET 8 | [`InSimDotNet.NET`](https://www.nuget.org/packages/InSimDotNet.NET) | `InSimClient` class, C# events, async methods |
 
-This project site is for version 2.0 of the library, which includes full InSim, InSim Relay, OutSim and OutGauge support, improvements to the API and improved network efficiency.
+This documentation is for the **.NET Framework 4.8** version. Both versions require **LFS 0.8C or later** (InSim version 10).
 
-From InSim.NET 2.1.0 onwards the library requires *.NET Framework 4.5*. Older binaries for .NET 4.0 and 3.5 are available in the releases section.
+Installation
+============
 
-To install InSimDotNet using [NuGet](http://nuget.org/) run the following command in the [Package Manager Console](http://docs.nuget.org/docs/start-here/using-the-package-manager-console).
+Install the package with the .NET CLI:
+
+```powershell
+dotnet add package InSimDotNet
+```
+
+Or from the [Package Manager Console](https://learn.microsoft.com/nuget/consume-packages/install-use-packages-powershell):
 
 ```powershell
 PM> Install-Package InSimDotNet
@@ -31,7 +42,7 @@ You can now donate using PayPal to help fund the development of InSim.NET. Any a
 InSim
 =====
 
-This is  the simplest InSim program you can write (that does something). We initialize InSim and send the message 'Hello, InSim!' to the game's chat.
+This is the simplest InSim program you can write (that does something). We initialize InSim and send the message 'Hello, InSim!' to the game's chat.
 
 ```csharp
 InSim insim = new InSim();
@@ -46,6 +57,8 @@ insim.Initialize(new InSimSettings {
 // Send message to LFS
 insim.Send("/msg Hello, InSim!");
 ```
+
+`InSimSettings` also has `IName` (the name shown in LFS, default `InSim.NET`), `Flags` (`InSimFlags`), `Interval` (ms between `IS_MCI`/`IS_NLP` updates), `UdpPort` and `Prefix`.
 
 To receive a packet bind a handler using the `InSim.Bind()` method. In this example we bind a handler for the `IS_MSO` (MeSsage Out) packet event.
 
@@ -64,10 +77,10 @@ void RunInSim() {
     });
 }
 
-// Method called when MSO packet is recieved
+// Method called when MSO packet is received
 void MessageOut(InSim insim, IS_MSO packet) {
     // Print contents of MSO message to the console.
-    Console.WriteLine(packet.Msg);
+    Console.WriteLine(packet.FullMsg);
 }
 ```
 
@@ -116,29 +129,65 @@ void RunInSim() {
         Port = 29999,
         Admin = String.Empty,
     });
-    
+
     // Request all connections and players to be sent.
     insim.Send(new [] {
         new IS_TINY { SubT = TinyType.TINY_NCN },
         new IS_TINY { SubT = TinyType.TINY_NPL },
     });
-    
+
     // Stop console app from exiting while connection is active.
     while (insim.IsConnected) {
         Thread.Sleep(200);
     }
 }
 
-// Method called when NCN packet is recieved
+// Method called when NCN packet is received
 void NewConnection(InSim insim, IS_NCN packet) {
     // Handle new connection.
 }
 
-// Method called when NPL packet is recieved
+// Method called when NPL packet is received
 void NewPlayer(InSim insim, IS_NPL packet) {
     // Handle new player.
 }
 ```
+
+Async methods
+-------------
+
+Every `Initialize` and `Send` method has an async version that returns a `Task`: `InitializeAsync` and `SendAsync`.
+
+```csharp
+async Task RunInSimAsync() {
+    InSim insim = new InSim();
+    insim.Bind<IS_MSO>(MessageOut);
+
+    await insim.InitializeAsync(new InSimSettings {
+        Host = "127.0.0.1",
+        Port = 29999,
+        Admin = String.Empty,
+    });
+
+    await insim.SendAsync("/msg Hello, InSim!");
+    await insim.SendAsync(new IS_TINY { SubT = TinyType.TINY_NCN });
+}
+```
+
+By default packet handlers are marshalled back onto the synchronization context that initialized InSim (useful in UI programs, so handlers can update the UI). Set `insim.ContinueOnCapturedContext = false` to run them on a thread pool thread instead.
+
+Messages (IS_MSO)
+-----------------
+
+`IS_MSO` gives you the message in two forms, plus the code page it was sent in:
+
+| Property | Description |
+|---|---|
+| `FullMsg` | Player name and message, as shown in LFS (`Msg` is obsolete and returns the same) |
+| `Text` | The message only, without the player name |
+| `TextStart` | Index in `FullMsg` where `Text` starts (0 for system messages) |
+| `UserType` | `MSO_SYSTEM`, `MSO_USER`, `MSO_PREFIX` or `MSO_O` |
+| `CodePage` | Code page of the message (`LID` enum, LFS 0.8C27+). Used to decode translated system messages in non-Latin languages |
 
 InSim Relay
 ===========
@@ -174,12 +223,12 @@ outgauge.PacketReceived += (sender, e) => {
 outgauge.Connect("127.0.0.1", 30000);
 ```
 
-You can find many more examples and information about using the library in the [documentation wiki](https://github.com/alexmcbride/insimdotnet/wiki).
+Pass a timeout to the constructor (`new OutGauge(TimeSpan.FromSeconds(10))`) to get a `TimedOut` event when no packets arrive.
 
 Car Setup Validation — CarSetupHelper
 ======================================
 
-This fork adds `CarSetupHelper` in the `InSimDotNet.Helpers` namespace for comparing car setups received via `IS_SET` against a reference `.set` file.
+`CarSetupHelper` in the `InSimDotNet.Helpers` namespace compares car setups received via `IS_SET` against a reference `.set` file. Enable `InSimFlags.ISF_SET` in `InSimSettings.Flags` to receive `IS_SET` packets.
 
 ### Basic usage
 
@@ -214,7 +263,7 @@ All comparable fields:
 ```
 ExtraWeight, IntakeRestriction, ExtraWeightDistribution
 RearWing, FrontWing
-BrakePower, BrakeDistribution, Handbrake, AntiLockBrakesActive
+BrakePower, BrakeDistribution, EngineBrakeReduction, Handbrake, AntiLockBrakesActive
 MaxSteeringAngle, SteeringParallel, FrontToe, RearToe, Caster
 FinalDriveRatio, Gear1–Gear7
 FrontDifferentialType, FrontDifferentialPreload, FrontDifferentialPowerLock,
@@ -243,3 +292,9 @@ Console.WriteLine($"Rear wing: {parsed.RearWing}");
 Console.WriteLine($"TC min speed: {parsed.TractionControlMinSpeed} m/s");
 ```
 
+More documentation
+==================
+
+- The [documentation wiki](https://github.com/alexmcbride/insimdotnet/wiki) has longer guides for InSim, InSim Relay and OutSim/OutGauge. It was written in 2014 and only shows the sync API, but the `InSim` class usage still applies to this version.
+- The NuGet package includes the XML documentation of the library, so IntelliSense shows the description of classes, members and packet fields.
+- For the InSim protocol itself see `docs/InSim.txt` in your LFS folder.

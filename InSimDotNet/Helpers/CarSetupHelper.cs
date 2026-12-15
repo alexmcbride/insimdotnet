@@ -71,28 +71,154 @@ namespace InSimDotNet.Helpers {
         private const int OffsetFrontLeftPressure = 128;
         private const int OffsetFrontRightPressure = 130;
 
+        /// <summary>
+        /// A car setup parsed from a .set file or an <see cref="IS_SET"/> packet.
+        /// Values are strings formatted for display and comparison (as shown in <see cref="SetupDifference"/>).
+        /// </summary>
         public class ParsedCarSetup {
-            public string ExtraWeight, IntakeRestriction, ExtraWeightDistribution;
-            public string RearWing, FrontWing;
-            public string BrakePower, BrakeDistribution, Handbrake, EngineBrakeReduction;
-            public string MaxSteeringAngle, SteeringParallel, FrontToe, RearToe, Caster;
-            public string FinalDriveRatio, Gear1, Gear2, Gear3, Gear4, Gear5, Gear6, Gear7;
-            public DiffType FrontDiffType, RearDiffType;
-            public string FrontDiffPreload, FrontDiffPowerLock, FrontDiffCoastLock, FrontDiffViscosity;
-            public string RearDiffPreload, RearDiffPowerLock, RearDiffCoastLock, RearDiffViscosity;
+            /// <summary>Extra weight (restriction).</summary>
+            public string ExtraWeight;
+            /// <summary>Intake restriction (restriction).</summary>
+            public string IntakeRestriction;
+            /// <summary>Extra weight distribution.</summary>
+            public string ExtraWeightDistribution;
+
+            /// <summary>Rear wing angle.</summary>
+            public string RearWing;
+            /// <summary>Front wing angle.</summary>
+            public string FrontWing;
+
+            /// <summary>Brake power.</summary>
+            public string BrakePower;
+            /// <summary>Brake balance (front/rear distribution).</summary>
+            public string BrakeDistribution;
+            /// <summary>Handbrake strength.</summary>
+            public string Handbrake;
+            /// <summary>Engine brake reduction.</summary>
+            public string EngineBrakeReduction;
+
+            /// <summary>Maximum steering lock.</summary>
+            public string MaxSteeringAngle;
+            /// <summary>Parallel steering.</summary>
+            public string SteeringParallel;
+            /// <summary>Front toe.</summary>
+            public string FrontToe;
+            /// <summary>Rear toe.</summary>
+            public string RearToe;
+            /// <summary>Caster.</summary>
+            public string Caster;
+
+            /// <summary>Final drive ratio.</summary>
+            public string FinalDriveRatio;
+            /// <summary>1st gear ratio.</summary>
+            public string Gear1;
+            /// <summary>2nd gear ratio.</summary>
+            public string Gear2;
+            /// <summary>3rd gear ratio.</summary>
+            public string Gear3;
+            /// <summary>4th gear ratio.</summary>
+            public string Gear4;
+            /// <summary>5th gear ratio.</summary>
+            public string Gear5;
+            /// <summary>6th gear ratio.</summary>
+            public string Gear6;
+            /// <summary>7th gear ratio.</summary>
+            public string Gear7;
+
+            /// <summary>Front differential type.</summary>
+            public DiffType FrontDiffType;
+            /// <summary>Front differential preload (Nm).</summary>
+            public string FrontDiffPreload;
+            /// <summary>Front differential power lock.</summary>
+            public string FrontDiffPowerLock;
+            /// <summary>Front differential coast lock.</summary>
+            public string FrontDiffCoastLock;
+            /// <summary>Front differential viscosity.</summary>
+            public string FrontDiffViscosity;
+
+            /// <summary>Rear differential type.</summary>
+            public DiffType RearDiffType;
+            /// <summary>Rear differential preload (Nm).</summary>
+            public string RearDiffPreload;
+            /// <summary>Rear differential power lock.</summary>
+            public string RearDiffPowerLock;
+            /// <summary>Rear differential coast lock.</summary>
+            public string RearDiffCoastLock;
+            /// <summary>Rear differential viscosity.</summary>
+            public string RearDiffViscosity;
+
+            /// <summary>Centre differential type (four wheel drive cars).</summary>
             public CenterDiffType CenterDiffType;
-            public string CenterDiffViscosity, CenterDiffPowerSplit;
-            public string TractionControlActive, TractionControlSlip, TractionControlMinSpeed;
+            /// <summary>Centre differential viscosity.</summary>
+            public string CenterDiffViscosity;
+            /// <summary>Centre differential power split (front/rear).</summary>
+            public string CenterDiffPowerSplit;
+
+            /// <summary>Traction control enabled ("1") or disabled ("0").</summary>
+            public string TractionControlActive;
+            /// <summary>Traction control slip allowed.</summary>
+            public string TractionControlSlip;
+            /// <summary>Traction control minimum speed (m/s).</summary>
+            public string TractionControlMinSpeed;
+
+            /// <summary>ABS enabled ("1") or disabled ("0").</summary>
             public string AntiLockBrakesActive;
-            public string FrontSuspHeight, FrontSuspStiffness, FrontSuspBump, FrontSuspRebound, FrontSuspARB;
-            public string RearSuspHeight, RearSuspStiffness, RearSuspBump, RearSuspRebound, RearSuspARB;
+
+            /// <summary>Front ride height.</summary>
+            public string FrontSuspHeight;
+            /// <summary>Front spring stiffness.</summary>
+            public string FrontSuspStiffness;
+            /// <summary>Front bump damping.</summary>
+            public string FrontSuspBump;
+            /// <summary>Front rebound damping.</summary>
+            public string FrontSuspRebound;
+            /// <summary>Front anti-roll bar.</summary>
+            public string FrontSuspARB;
+
+            /// <summary>Rear ride height.</summary>
+            public string RearSuspHeight;
+            /// <summary>Rear spring stiffness.</summary>
+            public string RearSuspStiffness;
+            /// <summary>Rear bump damping.</summary>
+            public string RearSuspBump;
+            /// <summary>Rear rebound damping.</summary>
+            public string RearSuspRebound;
+            /// <summary>Rear anti-roll bar.</summary>
+            public string RearSuspARB;
+
+            /// <summary>Wheel manufacturer.</summary>
             public WheelManufacturer WheelManufacturer;
-            public TyreCompound FrontTyreCompound, RearTyreCompound;
-            public string FrontLeftPressure, FrontRightPressure, RearLeftPressure, RearRightPressure;
-            public string FrontLeftCamber, FrontRightCamber, RearLeftCamber, RearRightCamber;
+            /// <summary>Front tyre compound.</summary>
+            public TyreCompound FrontTyreCompound;
+            /// <summary>Rear tyre compound.</summary>
+            public TyreCompound RearTyreCompound;
+            /// <summary>Front tyre size.</summary>
+            public string FrontTyreSize;
+            /// <summary>Rear tyre size.</summary>
+            public string RearTyreSize;
+
+            /// <summary>Front left tyre pressure (kPa).</summary>
+            public string FrontLeftPressure;
+            /// <summary>Front right tyre pressure (kPa).</summary>
+            public string FrontRightPressure;
+            /// <summary>Rear left tyre pressure (kPa).</summary>
+            public string RearLeftPressure;
+            /// <summary>Rear right tyre pressure (kPa).</summary>
+            public string RearRightPressure;
+
+            /// <summary>Front left camber.</summary>
+            public string FrontLeftCamber;
+            /// <summary>Front right camber.</summary>
+            public string FrontRightCamber;
+            /// <summary>Rear left camber.</summary>
+            public string RearLeftCamber;
+            /// <summary>Rear right camber.</summary>
+            public string RearRightCamber;
+
+            /// <summary>Passenger setting (raw value).</summary>
             public string Passenger;
+            /// <summary>Car configuration (raw value, e.g. roof open/closed).</summary>
             public string CarConfig;
-            public string FrontTyreSize, RearTyreSize;
         }
 
         /// <summary>
@@ -118,7 +244,7 @@ namespace InSimDotNet.Helpers {
         /// Compares two parsed setups and returns a list of differences between them.  
         /// </summary>
         /// <param name="expected">The expected setup to compare against. Represents the baseline or reference configuration.</param>
-        /// <param name="actualSetup">The actual setup to compare. Represents the configuration to be evaluated for differences.</param>
+        /// <param name="actual">The IS_SET packet with the setup to compare. Represents the configuration to be evaluated for differences.</param>
         /// <returns>A read-only list of differences between the expected and actual setups. The list is empty if no differences
         /// are found.</returns>
         public static IReadOnlyList<SetupDifference> CompareSetups(ParsedCarSetup expected, IS_SET actual) {
@@ -153,6 +279,12 @@ namespace InSimDotNet.Helpers {
         // Offsets are file-relative (matching the official LFS doc).
         // For IS_SET.Setup[], which starts at file offset +12, subtract SetFileHeaderSize from each offset.
         // shift = 0 for .set file, shift = SetFileHeaderSize for IS_SET.Setup.
+        /// <summary>
+        /// Parses a car setup from the bytes of a .set file or of <see cref="IS_SET.Setup"/>.
+        /// </summary>
+        /// <param name="d">The setup bytes.</param>
+        /// <param name="isFile">True if <paramref name="d"/> is a whole .set file, false if it is <see cref="IS_SET.Setup"/> (without the 12 byte file header).</param>
+        /// <returns>The parsed setup.</returns>
         public static ParsedCarSetup ParseSetup(byte[] d, bool isFile) {
             var s = new ParsedCarSetup();
             int shift = isFile ? 0 : SetFileHeaderSize;

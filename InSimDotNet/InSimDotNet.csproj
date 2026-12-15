@@ -15,9 +15,13 @@
 		<Version>2.9.5.1</Version>
 		<AssemblyVersion>2.9.5.1</AssemblyVersion>
 		<FileVersion>2.9.5.1</FileVersion>
-		<Authors>AlexMcBride</Authors>
+		<Authors>Alex McBride</Authors>
+		<Description>A light-weight InSim library for .NET Framework 4.8 (min. LFS version: 0.8C). For .NET 8 use the InSimDotNet.NET package.</Description>
+		<PackageTags>LFS InSim OutSim OutGauge LiveForSpeed</PackageTags>
 		<RepositoryUrl>https://github.com/alexmcbride/insimdotnet</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
+		<!-- Include XML documentation in the package so IntelliSense shows it. -->
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -31,7 +35,7 @@
 		  <Pack>True</Pack>
 		  <PackagePath>\</PackagePath>
 		</None>
-		<None Include="README.md" Pack="true" PackagePath="README.md" />
+		<None Include="..\README.md" Pack="true" PackagePath="\" />
 	</ItemGroup>
 
 </Project>

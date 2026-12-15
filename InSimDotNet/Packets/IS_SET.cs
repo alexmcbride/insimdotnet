@@ -46,12 +46,12 @@ namespace InSimDotNet.Packets
         /// </summary>
         public byte[] Setup { get; private set; }
 
-        /// <summary>
-        /// Gets the parsed representation of the current car setup.
-        /// </summary>
         private ParsedCarSetup _parsedSetup;
         private bool _parsedSetupInitialized;
 
+        /// <summary>
+        /// Gets the parsed representation of the current car setup (parsed from <see cref="Setup"/> on first access).
+        /// </summary>
         public ParsedCarSetup ParsedSetup
         {
             get
