@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 
 namespace InSimDotNet.Packets
 {
+    /// <summary>
+    /// Flags for <see cref="PlayerHCap"/> in <see cref="IS_PLH"/>: which handicaps to set.
+    /// </summary>
     [Flags]
     public enum PlayerHCapFlag
     {

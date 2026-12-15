@@ -3,6 +3,9 @@ using System.Collections.Generic;
 
 namespace InSimDotNet.Packets
 {
+    /// <summary>
+    /// PLayer Handicaps - set or receive the handicaps (mass and intake restriction) of up to 48 players.
+    /// </summary>
     public class IS_PLH : IPacket, ISendable
     {
         private const int MAX_PLH_PLAYERS = 48;

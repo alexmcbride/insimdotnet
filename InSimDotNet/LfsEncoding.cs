@@ -12,6 +12,9 @@ namespace InSimDotNet {
     {
         private static LfsEncoding current = new LfsUnicodeEncoding();
 
+        /// <summary>
+        /// Registers the code page encodings LFS needs (CodePagesEncodingProvider). Called automatically by <see cref="InSimClient"/>.
+        /// </summary>
         public static void Initialize()
         {
             // Need to register provider to make code pages available on .NET Core.

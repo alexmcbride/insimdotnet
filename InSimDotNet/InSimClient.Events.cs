@@ -278,6 +278,11 @@ namespace InSimDotNet
         /// </summary>
         public event EventHandler<PacketEventArgs<IS_SET>> IS_SET;
 
+        /// <summary>
+        /// Gets the packet type of a raw InSim packet.
+        /// </summary>
+        /// <param name="buffer">The raw packet data.</param>
+        /// <returns>The packet type, or <see cref="PacketType.ISP_NONE"/> if the buffer is too short.</returns>
         public static PacketType GetPacketType(byte[] buffer)
         {
             if (buffer.Length >= 4)
@@ -290,6 +295,10 @@ namespace InSimDotNet
             }
         }
 
+        /// <summary>
+        /// Parses a raw InSim packet and raises the matching packet event (for example <see cref="IS_MSO"/>).
+        /// </summary>
+        /// <param name="packet">The raw packet data.</param>
         protected virtual void HandlePacketEvent(byte[] packet)
         {
             var packetType = GetPacketType(packet);
@@ -460,271 +469,487 @@ namespace InSimDotNet
             }
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_VER"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_VER(PacketEventArgs<IS_VER> e)
         {
             IS_VER?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_TINY"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_TINY(PacketEventArgs<IS_TINY> e)
         {
             IS_TINY?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_SMALL"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_SMALL(PacketEventArgs<IS_SMALL> e)
         {
             IS_SMALL?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_STA"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_STA(PacketEventArgs<IS_STA> e)
         {
             IS_STA?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_CPP"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_CPP(PacketEventArgs<IS_CPP> e)
         {
             IS_CPP?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_ISM"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_ISM(PacketEventArgs<IS_ISM> e)
         {
             IS_ISM?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_MSO"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_MSO(PacketEventArgs<IS_MSO> e)
         {
             IS_MSO?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_III"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_III(PacketEventArgs<IS_III> e)
         {
             IS_III?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_VTN"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_VTN(PacketEventArgs<IS_VTN> e)
         {
             IS_VTN?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_RST"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_RST(PacketEventArgs<IS_RST> e)
         {
             IS_RST?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_NCN"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_NCN(PacketEventArgs<IS_NCN> e)
         {
             IS_NCN?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_CNL"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_CNL(PacketEventArgs<IS_CNL> e)
         {
             IS_CNL?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_CPR"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_CPR(PacketEventArgs<IS_CPR> e)
         {
             IS_CPR?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_NPL"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_NPL(PacketEventArgs<IS_NPL> e)
         {
             IS_NPL?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_PLP"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_PLP(PacketEventArgs<IS_PLP> e)
         {
             IS_PLP?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_PLL"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_PLL(PacketEventArgs<IS_PLL> e)
         {
             IS_PLL?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_LAP"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_LAP(PacketEventArgs<IS_LAP> e)
         {
             IS_LAP?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_SPX"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_SPX(PacketEventArgs<IS_SPX> e)
         {
             IS_SPX?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_PIT"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_PIT(PacketEventArgs<IS_PIT> e)
         {
             IS_PIT?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_PSF"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_PSF(PacketEventArgs<IS_PSF> e)
         {
             IS_PSF?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_PLA"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_PLA(PacketEventArgs<IS_PLA> e)
         {
             IS_PLA?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_CCH"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_CCH(PacketEventArgs<IS_CCH> e)
         {
             IS_CCH?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_PEN"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_PEN(PacketEventArgs<IS_PEN> e)
         {
             IS_PEN?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_TOC"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_TOC(PacketEventArgs<IS_TOC> e)
         {
             IS_TOC?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_FLG"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_FLG(PacketEventArgs<IS_FLG> e)
         {
             IS_FLG?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_PFL"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_PFL(PacketEventArgs<IS_PFL> e)
         {
             IS_PFL?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_FIN"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_FIN(PacketEventArgs<IS_FIN> e)
         {
             IS_FIN?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_RES"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_RES(PacketEventArgs<IS_RES> e)
         {
             IS_RES?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_REO"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_REO(PacketEventArgs<IS_REO> e)
         {
             IS_REO?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_NLP"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_NLP(PacketEventArgs<IS_NLP> e)
         {
             IS_NLP?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_MCI"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_MCI(PacketEventArgs<IS_MCI> e)
         {
             IS_MCI?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_CRS"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_CRS(PacketEventArgs<IS_CRS> e)
         {
             IS_CRS?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_BFN"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_BFN(PacketEventArgs<IS_BFN> e)
         {
             IS_BFN?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_AXI"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_AXI(PacketEventArgs<IS_AXI> e)
         {
             IS_AXI?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_AXO"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_AXO(PacketEventArgs<IS_AXO> e)
         {
             IS_AXO?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_BTC"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_BTC(PacketEventArgs<IS_BTC> e)
         {
             IS_BTC?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_BTT"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_BTT(PacketEventArgs<IS_BTT> e)
         {
             IS_BTT?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_RIP"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_RIP(PacketEventArgs<IS_RIP> e)
         {
             IS_RIP?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_SSH"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_SSH(PacketEventArgs<IS_SSH> e)
         {
             IS_SSH?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_CON"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_CON(PacketEventArgs<IS_CON> e)
         {
             IS_CON?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_OBH"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_OBH(PacketEventArgs<IS_OBH> e)
         {
             IS_OBH?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_HLV"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_HLV(PacketEventArgs<IS_HLV> e)
         {
             IS_HLV?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_AXM"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_AXM(PacketEventArgs<IS_AXM> e)
         {
             IS_AXM?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_ACR"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_ACR(PacketEventArgs<IS_ACR> e)
         {
             IS_ACR?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_NCI"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_NCI(PacketEventArgs<IS_NCI> e)
         {
             IS_NCI?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_UCO"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_UCO(PacketEventArgs<IS_UCO> e)
         {
             IS_UCO?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_SLC"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_SLC(PacketEventArgs<IS_SLC> e)
         {
             IS_SLC?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_CSC"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_CSC(PacketEventArgs<IS_CSC> e)
         {
             IS_CSC?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_CIM"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_CIM(PacketEventArgs<IS_CIM> e)
         {
             IS_CIM?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_MAL"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_MAL(PacketEventArgs<IS_MAL> e)
         {
             IS_MAL?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_PLH"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_PLH(PacketEventArgs<IS_PLH> e)
         {
             IS_PLH?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Raises the <see cref="IS_IPB"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_IPB(PacketEventArgs<IS_IPB> e)
         {
             IS_IPB?.Invoke(this, e);
         }
         
+        /// <summary>
+        /// Raises the <see cref="IS_AII"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_AII(PacketEventArgs<IS_AII> e)
         {
             IS_AII?.Invoke(this, e);
         }
         
+        /// <summary>
+        /// Raises the <see cref="IS_SET"/> event. Override to handle the packet in a derived class.
+        /// </summary>
+        /// <param name="e">The event arguments with the received packet.</param>
         protected virtual void OnIS_SET(PacketEventArgs<IS_SET> e)
         {
             IS_SET?.Invoke(this, e);

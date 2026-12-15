@@ -55,11 +55,10 @@ namespace InSimDotNet.Packets {
         /// </summary>
         public string FullMsg { get; private set; }
 
-
-        [Obsolete("Should now use "+nameof(FullMsg))]
         /// <summary>
         /// Gets the full message (nick + message).
         /// </summary>
+        [Obsolete("Should now use "+nameof(FullMsg))]
         public string Msg => FullMsg;
 
         /// <summary>

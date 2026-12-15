@@ -3,6 +3,9 @@ using System;
 
 namespace InSimDotNet.Packets
 {
+    /// <summary>
+    /// AI Info - info about a local AI car, sent in reply to a SMALL_AII request.
+    /// </summary>
     public class IS_AII : IPacket
     {
         /// <summary>

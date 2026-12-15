@@ -4,17 +4,19 @@
     <TargetFramework>net8.0</TargetFramework>
     <AssemblyVersion>6.5.5.1</AssemblyVersion>
     <FileVersion>6.5.5.1</FileVersion>
-    <Description>A light-weight InSim library for .NET 8 (min. LFS version: 0.8C)</Description>
+    <Description>A light-weight InSim library for .NET 8 (min. LFS version: 0.8C). For .NET Framework 4.8 use the InSimDotNet package.</Description>
     <Version>6.5.5.1</Version>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Company>Alex McBride</Company>
     <Authors>Alex McBride</Authors>
-    <PackageTags>LFS InSim .NET</PackageTags>
+    <PackageTags>LFS InSim OutSim OutGauge LiveForSpeed</PackageTags>
     <RepositoryUrl>https://github.com/alexmcbride/insimdotnet</RepositoryUrl>
     <PackageLicenseFile>license.txt</PackageLicenseFile>
     <PackageProjectUrl>https://github.com/alexmcbride/insimdotnet</PackageProjectUrl>
     <PackageId>$(AssemblyName).NET</PackageId>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- Include XML documentation in the package so IntelliSense shows it. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">

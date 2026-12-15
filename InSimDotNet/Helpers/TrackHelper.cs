@@ -23,10 +23,10 @@ namespace InSimDotNet.Helpers
         }
 
         /// <summary>
-        /// 
         /// Gets the pitlane speed limit for the specified track in Kph.
-        /// 
         /// Rockingham has a pitlane speed limit of 65kph, all other tracks have a limit of 80kph.
+        /// </summary>
+        /// <param name="shortTrackName">The short track name (e.g. BL1, RO2).</param>
         /// <returns>Pit speed limit in Kph</returns>
         public static double PitlaneSpeedLimit(string shortTrackName)
         {

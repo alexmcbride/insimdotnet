@@ -2,6 +2,9 @@
 
 namespace InSimDotNet.Packets
 {
+    /// <summary>
+    /// Main OutSim data of a car (angular velocity, orientation, acceleration, velocity and position), as in <see cref="IS_AII"/>.
+    /// </summary>
     public class OSMain
     {
         /// <summary>

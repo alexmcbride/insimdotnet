@@ -16,6 +16,9 @@ namespace InSimDotNet.Packets
     /// </remarks>
     public class IS_MAL : IPacket, ISendable
     {
+        /// <summary>
+        /// Maximum number of mods in the allowed list.
+        /// </summary>
         public static int MAX_MAL_MODS = 120;
         /// <summary>
         /// Gets the packet size.
@@ -51,7 +54,7 @@ namespace InSimDotNet.Packets
         public byte Flags { get; set; }
 
         /// <summary>
-        /// Gets a collection of <see cref="NodeLap"/> packets.
+        /// Gets the collection of allowed mods (<see cref="SkinID"/>).
         /// </summary>
         public IList<SkinID> SkinIDs { get; private set; }
 
@@ -68,7 +71,7 @@ namespace InSimDotNet.Packets
         /// <summary>
         /// Creates a new <see cref="IS_MAL"/> object.
         /// </summary>
-        /// <param name="info">A collection of <see cref="SkinID"/> sub-packets.</param>
+        /// <param name="skinIDs">The allowed mods.</param>
         public IS_MAL(IEnumerable<SkinID> skinIDs)
             : this()
         {
@@ -78,7 +81,7 @@ namespace InSimDotNet.Packets
         /// <summary>
         /// Creates a new <see cref="IS_MAL"/> object.
         /// </summary>
-        /// <param name="info">A collection of <see cref="SkinID"/> sub-packets.</param>
+        /// <param name="skinIDs">The allowed mods as hex strings (e.g. "3118BF").</param>
         public IS_MAL(IEnumerable<string> skinIDs)
             : this()
         {

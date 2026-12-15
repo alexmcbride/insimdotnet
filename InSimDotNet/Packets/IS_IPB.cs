@@ -4,6 +4,9 @@ using System.Net;
 
 namespace InSimDotNet.Packets
 {
+    /// <summary>
+    /// IP Bans - set or receive the list of banned IP addresses (up to 120).
+    /// </summary>
     public class IS_IPB : IPacket, ISendable
     {
         private const int MAX_IPB_BANS = 120;
