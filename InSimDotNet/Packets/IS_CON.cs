@@ -26,7 +26,7 @@ namespace InSimDotNet.Packets {
         public int SpClose { get; private set; }
 
         /// <summary>
-        /// Gets the timestamp (looping time stamp (hundredths - time since reset - like TINY_GTM)).
+        /// Gets the timestamp (looping time stamp in ms - time since reset - like TINY_GTM).
         /// </summary>
         public TimeSpan Time { get; private set; }
 
